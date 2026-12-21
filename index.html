@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b100f">
+    <meta name="description" content="Browse independent Blox Fruits services and request a custom in-game trade.">
+    <title>Blox Fruits Services — Eternal Flames</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b100f;
+        --surface: #111816;
+        --surface-raised: #17211d;
+        --border: rgba(209, 229, 204, 0.11);
+        --text: #f3f5e9;
+        --muted: #a0aca0;
+        --green: #c6f078;
+        --orange: #ff9a55;
+        --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 86% 9%, rgba(74, 113, 56, 0.15), transparent 31rem),
+          radial-gradient(ellipse at 8% 35%, rgba(127, 70, 38, 0.08), transparent 27rem),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 4px;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        border-bottom: 1px solid var(--border);
+        background: rgba(11, 16, 15, 0.86);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(198, 240, 120, 0.3);
+        border-radius: 12px;
+        background: rgba(198, 240, 120, 0.09);
+        color: var(--green);
+      }
+
+      .brand-mark svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 29px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover,
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 45px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: var(--green);
+        color: #17220e;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 800;
+        transition: transform 160ms ease, background 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #d7ff91;
+      }
+
+      .button-secondary {
+        border-color: var(--border);
+        background: rgba(255, 255, 255, 0.035);
+        color: var(--text);
+      }
+
+      .button-secondary:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 105px 0 77px;
+      }
+
+      .hero::after {
+        position: absolute;
+        z-index: -1;
+        top: 47px;
+        right: -72px;
+        width: 355px;
+        height: 355px;
+        border: 1px solid rgba(198, 240, 120, 0.11);
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 42% 34%, rgba(198, 240, 120, 0.12), transparent 48%),
+          repeating-radial-gradient(circle at center, transparent 0 42px, rgba(198, 240, 120, 0.055) 43px 44px);
+        content: "";
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 21px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 15px rgba(198, 240, 120, 0.8);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 700px;
+        margin-bottom: 20px;
+        font-size: clamp(44px, 7vw, 79px);
+        font-weight: 850;
+        letter-spacing: -0.075em;
+        line-height: 1.02;
+      }
+
+      .text-accent {
+        color: var(--green);
+      }
+
+      .hero-description {
+        max-width: 490px;
+        margin-bottom: 30px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 34px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .hero-note svg {
+        width: 17px;
+        color: var(--green);
+      }
+
+      .section {
+        padding: 71px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 7px;
+        font-size: clamp(27px, 4vw, 38px);
+        font-weight: 820;
+        letter-spacing: -0.055em;
+        line-height: 1.2;
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .service-count {
+        flex-shrink: 0;
+        padding: 8px 11px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .service-card {
+        display: flex;
+        min-height: 215px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
+        transition: transform 170ms ease, border-color 170ms ease, background 170ms ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(198, 240, 120, 0.34);
+        background: linear-gradient(155deg, rgba(198, 240, 120, 0.075), rgba(255, 255, 255, 0.014));
+      }
+
+      .service-icon {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(255, 154, 85, 0.19);
+        border-radius: 10px;
+        background: rgba(255, 154, 85, 0.085);
+        color: var(--orange);
+      }
+
+      .service-meta {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 17px;
+      }
+
+      .service-category {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .service-icon svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .service-card h3 {
+        margin-bottom: 5px;
+        font-size: 16px;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+      }
+
+      .service-description {
+        flex: 1;
+        margin-bottom: 19px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .service-bottom {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .service-price {
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .service-order {
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .service-order:hover {
+        border-color: rgba(198, 240, 120, 0.45);
+        color: var(--green);
+      }
+
+      .payment-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 25px 27px;
+        border: 1px solid rgba(198, 240, 120, 0.2);
+        border-radius: 14px;
+        background: linear-gradient(105deg, rgba(198, 240, 120, 0.085), rgba(255, 255, 255, 0.018) 65%);
+      }
+
+      .payment-copy {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+      }
+
+      .payment-icon {
+        display: grid;
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(198, 240, 120, 0.12);
+        color: var(--green);
+      }
+
+      .payment-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .payment-copy h3 {
+        margin-bottom: 3px;
+        font-size: 15px;
+      }
+
+      .payment-copy p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .payment-tags {
+        display: flex;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        padding: 8px 11px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .how-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .how-card {
+        padding: 21px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.018);
+      }
+
+      .step-number {
+        margin-bottom: 15px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .how-card h3 {
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+
+      .how-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .disclaimer {
+        margin-top: 42px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        color: #7e8a7f;
+        font-size: 11px;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-inner {
+        display: flex;
+        min-height: 81px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 19px;
+      }
+
+      .dialog-backdrop {
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        display: grid;
+        overflow-y: auto;
+        place-items: center;
+        padding: 20px;
+        background: rgba(4, 7, 6, 0.76);
+        backdrop-filter: blur(8px);
+      }
+
+      .dialog-backdrop[hidden] {
+        display: none;
+      }
+
+      .dialog {
+        width: min(100%, 470px);
+        padding: 25px;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        background: #111816;
+        box-shadow: 0 24px 90px rgba(0, 0, 0, 0.46);
+      }
+
+      .dialog-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+
+      .dialog-heading h2 {
+        margin-bottom: 4px;
+        font-size: 22px;
+        letter-spacing: -0.045em;
+      }
+
+      .dialog-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .close-button {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 18px;
+      }
+
+      .form-field {
+        display: grid;
+        gap: 7px;
+        margin-bottom: 15px;
+      }
+
+      .form-field label {
+        color: #d9e0d4;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .form-field input,
+      .form-field select,
+      .form-field textarea {
+        width: 100%;
+        min-height: 43px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #0c1110;
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .form-field textarea {
+        min-height: 72px;
+        resize: vertical;
+      }
+
+      .form-field input::placeholder,
+      .form-field textarea::placeholder {
+        color: #728075;
+      }
+
+      .dialog-submit {
+        width: 100%;
+        margin-top: 4px;
+      }
+
+      .order-result {
+        margin-top: 19px;
+        padding: 15px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.022);
+      }
+
+      .order-result h3 {
+        margin-bottom: 5px;
+        font-size: 13px;
+      }
+
+      .order-result p {
+        margin-bottom: 11px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .order-message {
+        width: 100%;
+        min-height: 115px;
+        margin-bottom: 11px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: #0c1110;
+        color: var(--text);
+        font-size: 12px;
+        resize: vertical;
+      }
+
+      .order-status {
+        min-height: 18px;
+        margin: 9px 0 0;
+        color: var(--green);
+        font-size: 11px;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          padding: 81px 0 62px;
+        }
+
+        .hero::after {
+          top: 42px;
+          right: -170px;
+          opacity: 0.6;
+        }
+
+        .service-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .payment-panel {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .how-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .shell {
+          width: min(100% - 32px, 1120px);
+        }
+
+        .nav {
+          min-height: 66px;
+          gap: 12px;
+        }
+
+        .brand {
+          font-size: 13px;
+        }
+
+        .nav-links {
+          gap: 14px;
+          font-size: 11px;
+        }
+
+        .nav-links .nav-contact {
+          display: none;
+        }
+
+        .nav > .button {
+          min-height: 39px;
+          padding-inline: 12px;
+          font-size: 11px;
+        }
+
+        .hero {
+          padding: 68px 0 49px;
+        }
+
+        .hero-description {
+          font-size: 14px;
+        }
+
+        .section {
+          padding: 53px 0;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+        }
+
+        .section-heading p {
+          max-width: 270px;
+        }
+
+        .service-count {
+          padding: 6px 8px;
+          font-size: 10px;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .service-card {
+          min-height: 190px;
+        }
+
+        .payment-panel {
+          padding: 19px;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          padding-block: 18px;
+        }
+
+        .dialog {
+          padding: 19px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Shop home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M13.2 2.8c.5 3.2-.8 4.5-2.6 6.4-1.6 1.7-3.1 3.4-3.1 6.1a5.9 5.9 0 0 0 11.8 0c0-3.3-2-5.8-6.1-12.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.1 13.2c-1.1 1.2-1.8 2.2-1.8 3.5a2.1 2.1 0 0 0 4.2 0c0-1.1-.7-2-2.4-4.1Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span data-brand>ETERNAL FLAMES</span>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#payment">Payment</a>
+          <a class="nav-contact" href="#how-it-works">How it works</a>
+        </div>
+        <button class="button" type="button" data-open-order>Place an order <span aria-hidden="true">↗</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell" id="home">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Independent Blox Fruits services</p>
+        <h1>Make your next<br>adventure <span class="text-accent">count.</span></h1>
+        <p class="hero-description" data-tagline>
+          Need a hand with your next big goal? Pick a service, agree on an in-game trade, and send us your request.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#payment">See payment options</a>
+        </div>
+        <p class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.2-2.8 7.3-7 9-4.2-1.7-7-4.8-7-9V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Agree on the trade details before any service begins.
+        </p>
+      </section>
+
+      <section class="section shell" id="services">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The service list</p>
+            <h2>Pick your next goal.</h2>
+            <p>Choose a service below and tell us what you need.</p>
+          </div>
+          <span class="service-count"><span data-service-count>6</span> services</span>
+        </div>
+        <div class="service-grid" id="service-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section shell" id="payment">
+        <div class="payment-panel">
+          <div class="payment-copy">
+            <span class="payment-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c4.4 0 7.5 1.7 7.5 4S16.4 11.5 12 11.5 4.5 9.8 4.5 7.5 7.6 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 7.5v4c0 2.2 3.1 4 7.5 4 1.1 0 2.2-.1 3.1-.4M4.5 11.5v4c0 2.2 3.1 4 7.5 4 .8 0 1.5-.1 2.2-.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m17 16.3 1.4 1.4 2.5-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>Trade in-game, not out of pocket.</h3>
+              <p>Discuss and agree on your offer before the service starts.</p>
+            </div>
+          </div>
+          <div class="payment-tags" aria-label="Accepted payment types">
+            <span class="tag">In-game Fruits</span>
+            <span class="tag">In-game Skins</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Getting started</p>
+            <h2>Simple from start to finish.</h2>
+            <p>Your request is a draft, so you stay in control of the conversation.</p>
+          </div>
+        </div>
+        <div class="how-grid">
+          <article class="how-card">
+            <p class="step-number">STEP 01</p>
+            <h3>Choose a service</h3>
+            <p>Select the service that fits your goal and open the order form.</p>
+          </article>
+          <article class="how-card">
+            <p class="step-number">STEP 02</p>
+            <h3>Agree on a trade</h3>
+            <p>Tell us which Fruits or Skins you are offering. Confirm the details together first.</p>
+          </article>
+          <article class="how-card">
+            <p class="step-number">STEP 03</p>
+            <h3>Send your request</h3>
+            <p>Copy your message and send it through the Discord contact you add to this template.</p>
+          </article>
+        </div>
+        <p class="disclaimer">
+          Independent fan-made service page. Not affiliated with, endorsed by, or sponsored by Roblox or the Blox Fruits creators. Always follow the game's current rules and trade safely.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner shell">
+        <span>© <span id="current-year"></span> <span data-brand>ETERNAL FLAMES</span> · Independent fan-made page</span>
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#payment">Payment</a>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="dialog-backdrop" id="order-dialog" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="dialog-title">Request a service</h2>
+            <p>Fill this in to prepare a message you can send.</p>
+          </div>
+          <button class="close-button" type="button" data-close-order aria-label="Close order form">×</button>
+        </div>
+        <form id="order-form">
+          <div class="form-field">
+            <label for="order-service">Service</label>
+            <select id="order-service" name="service" required></select>
+          </div>
+          <div class="form-field">
+            <label for="roblox-name">Roblox username</label>
+            <input id="roblox-name" name="robloxName" autocomplete="username" maxlength="40" placeholder="Your Roblox username" required>
+          </div>
+          <div class="form-field">
+            <label for="payment-method">Payment offer</label>
+            <select id="payment-method" name="payment" required>
+              <option value="">Choose one</option>
+              <option>Fruits</option>
+              <option>Skins</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="offer-details">Offer details</label>
+            <input id="offer-details" name="offerDetails" maxlength="120" placeholder="What are you offering?">
+          </div>
+          <div class="form-field">
+            <label for="order-notes">Anything else? <span>(optional)</span></label>
+            <textarea id="order-notes" name="notes" maxlength="300" placeholder="Add any details about your request"></textarea>
+          </div>
+          <button class="button dialog-submit" type="submit">Prepare my message</button>
+        </form>
+        <div class="order-result" id="order-result" hidden>
+          <h3>Your message is ready</h3>
+          <p>Copy it, then send it to us through Discord. This form does not place or submit your order.</p>
+          <textarea class="order-message" id="order-message" aria-label="Prepared order message" readonly></textarea>
+          <div class="hero-actions">
+            <button class="button button-secondary" id="copy-order" type="button">Copy message</button>
+            <a class="button" id="discord-contact" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Discord ↗</a>
+          </div>
+          <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Edit this section to customize the shop name, text, contact link, and service cards.
+      const SITE = {
+        brand: "ETERNAL FLAMES",
+        tagline: "Need a hand with your next big goal? Pick a service, agree on an in-game trade, and send us your request.",
+        discordInvite: "",
+        services: [
+          {
+            name: "Prehistoric Island",
+            category: "Island",
+            description: "Get help with your Prehistoric Island goal. Add your own service details here.",
+            price: "Fruit / Skin offer",
+          },
+          {
+            name: "Kitsune Island",
+            category: "Island",
+            description: "Get help with your Kitsune Island goal. Add your own service details here.",
+            price: "Fruit / Skin offer",
+          },
+          {
+            name: "Frozen Dimension",
+            category: "Island",
+            description: "Get help with your Frozen Dimension goal. Add your own service details here.",
+            price: "Fruit / Skin offer",
+          },
+          {
+            name: "Trails V4",
+            category: "Trials",
+            description: "Get help with your V4 trials goal. Add your own service details here.",
+            price: "Fruit / Skin offer",
+          },
+          {
+            name: "Mirage Island",
+            category: "Island",
+            description: "Get help with your Mirage Island goal. Add your own service details here.",
+            price: "Fruit / Skin offer",
+          },
+          {
+            name: "Full Progression",
+            category: "Progression",
+            description: "Get help with your progression goal. Add your own service details here.",
+            price: "Fruit / Skin offer",
+          },
+        ],
+      };
+
+      const serviceGrid = document.querySelector("#service-grid");
+      const serviceSelect = document.querySelector("#order-service");
+      const orderDialog = document.querySelector("#order-dialog");
+      const orderForm = document.querySelector("#order-form");
+      const orderResult = document.querySelector("#order-result");
+      const orderMessage = document.querySelector("#order-message");
+      const orderStatus = document.querySelector("#order-status");
+      const closeOrderButton = document.querySelector("[data-close-order]");
+      let previouslyFocusedElement = null;
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (character) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character]);
+      }
+
+      function renderServices() {
+        serviceGrid.innerHTML = SITE.services.map((service, index) => `
+          <article class="service-card">
+            <div class="service-meta">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  ${index === 3
+                    ? '<path d="M12 3.5 19 6v5.5c0 4.2-2.8 7.3-7 9-4.2-1.7-7-4.8-7-9V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+                    : '<path d="M12 3.5c4.4 0 7.5 1.7 7.5 4S16.4 11.5 12 11.5 4.5 9.8 4.5 7.5 7.6 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 7.5v4c0 2.2 3.1 4 7.5 4s7.5-1.8 7.5-4v-4M4.5 11.5v4c0 2.2 3.1 4 7.5 4s7.5-1.8 7.5-4v-4" stroke="currentColor" stroke-width="1.6"/>'
+                  }
+                </svg>
+              </span>
+              <span class="service-category">${escapeHtml(service.category)}</span>
+            </div>
+            <h3>${escapeHtml(service.name)}</h3>
+            <p class="service-description">${escapeHtml(service.description)}</p>
+            <div class="service-bottom">
+              <span class="service-price">${escapeHtml(service.price)}</span>
+              <button class="service-order" type="button" data-service="${escapeHtml(service.name)}">Request ↗</button>
+            </div>
+          </article>
+        `).join("");
+
+        serviceSelect.innerHTML = [
+          '<option value="">Choose a service</option>',
+          ...SITE.services.map((service) =>
+            `<option value="${escapeHtml(service.name)}">${escapeHtml(service.name)}</option>`,
+          ),
+        ].join("");
+
+        document.querySelector("[data-service-count]").textContent = String(SITE.services.length);
+      }
+
+      function openOrder(serviceName = "") {
+        previouslyFocusedElement = document.activeElement;
+        orderForm.reset();
+        orderResult.hidden = true;
+        orderStatus.textContent = "";
+        serviceSelect.value = serviceName;
+        orderDialog.hidden = false;
+        closeOrderButton.focus();
+      }
+
+      function closeOrder() {
+        orderDialog.hidden = true;
+        if (previouslyFocusedElement instanceof HTMLElement) {
+          previouslyFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-brand]").forEach((element) => {
+        element.textContent = SITE.brand;
+      });
+      document.querySelector("[data-tagline]").textContent = SITE.tagline;
+      document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+      renderServices();
+      const discordContact = document.querySelector("#discord-contact");
+      if (URL.canParse(SITE.discordInvite)) {
+        const inviteUrl = new URL(SITE.discordInvite);
+        if (inviteUrl.protocol === "https:") {
+          discordContact.href = inviteUrl.href;
+          discordContact.hidden = false;
+        }
+      }
+
+      document.querySelectorAll("[data-open-order]").forEach((button) => {
+        button.addEventListener("click", () => openOrder());
+      });
+
+      serviceGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-service]");
+        if (button) {
+          openOrder(button.dataset.service);
+        }
+      });
+
+      closeOrderButton.addEventListener("click", closeOrder);
+
+      orderDialog.addEventListener("click", (event) => {
+        if (event.target === orderDialog) {
+          closeOrder();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !orderDialog.hidden) {
+          closeOrder();
+        }
+      });
+
+      orderForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(orderForm);
+        const lines = [
+          `Hi! I'd like to request: ${formData.get("service")}`,
+          `Roblox username: ${formData.get("robloxName")}`,
+          `Payment: ${formData.get("payment")}`,
+          `Offer details: ${formData.get("offerDetails") || "I'd like to discuss my offer"}`,
+        ];
+        const notes = formData.get("notes");
+        if (notes) {
+          lines.push(`Notes: ${notes}`);
+        }
+        orderMessage.value = lines.join("\n");
+        orderStatus.textContent = "";
+        orderResult.hidden = false;
+      });
+
+      document.querySelector("#copy-order").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(orderMessage.value);
+          orderStatus.textContent = "Copied! Paste your message into Discord to send your request.";
+        } catch {
+          orderMessage.focus();
+          orderMessage.select();
+          orderStatus.textContent = "Clipboard access is unavailable here. Select and copy the message above.";
+        }
+      });
+    </script>
+  </body>
+</html>
