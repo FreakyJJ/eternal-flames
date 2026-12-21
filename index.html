@@ -44,6 +44,33 @@
         line-height: 1.6;
       }
 
+      body::before {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 8% 18%, rgba(224, 243, 255, 0.8) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 76% 32%, rgba(224, 243, 255, 0.7) 0 1.2px, transparent 1.9px),
+          radial-gradient(circle at 36% 69%, rgba(224, 243, 255, 0.75) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 91% 83%, rgba(224, 243, 255, 0.65) 0 1.1px, transparent 1.8px),
+          radial-gradient(circle at 57% 12%, rgba(224, 243, 255, 0.7) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 19% 91%, rgba(224, 243, 255, 0.6) 0 1.2px, transparent 1.9px);
+        content: "";
+        opacity: 0.35;
+        pointer-events: none;
+        animation: snowfall 28s ease-in-out infinite alternate;
+      }
+
+      @keyframes snowfall {
+        from {
+          transform: translateY(-8px);
+        }
+
+        to {
+          transform: translateY(12px);
+        }
+      }
+
       a {
         color: inherit;
         text-decoration: none;
@@ -165,6 +192,7 @@
 
       .hero {
         position: relative;
+        z-index: 1;
         overflow: hidden;
         padding: 105px 0 77px;
       }
@@ -254,6 +282,8 @@
       }
 
       .section {
+        position: relative;
+        z-index: 1;
         padding: 71px 0;
       }
 
@@ -521,6 +551,8 @@
       }
 
       .site-footer {
+        position: relative;
+        z-index: 1;
         border-top: 1px solid var(--border);
       }
 
@@ -790,6 +822,7 @@
         *::after {
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
+          animation: none !important;
         }
       }
     </style>
