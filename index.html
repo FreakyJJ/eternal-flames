@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#090909">
+    <meta name="theme-color" content="#000000">
     <meta name="description" content="Browse independent Blox Fruits services and request a custom in-game trade.">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <title>Blox Fruits Services — Eternal Flames</title>
     <style>
       :root {
         color-scheme: dark;
-        --bg: #090909;
+        --bg: #000000;
         --surface: #121212;
         --surface-raised: #1b1b1b;
         --border: rgba(230, 230, 230, 0.12);
@@ -35,39 +35,67 @@
 
       body {
         margin: 0;
-        background:
-          radial-gradient(ellipse at 86% 9%, rgba(15, 96, 140, 0.2), transparent 31rem),
-          radial-gradient(ellipse at 8% 35%, rgba(16, 54, 91, 0.12), transparent 27rem),
-          var(--bg);
+        background: var(--bg);
         color: var(--text);
         font-family: var(--font);
         line-height: 1.6;
       }
 
-      body::before {
+      .snowfall {
         position: fixed;
-        z-index: 0;
         inset: 0;
-        background-image:
-          radial-gradient(circle at 8% 18%, rgba(224, 243, 255, 0.8) 0 1px, transparent 1.7px),
-          radial-gradient(circle at 76% 32%, rgba(224, 243, 255, 0.7) 0 1.2px, transparent 1.9px),
-          radial-gradient(circle at 36% 69%, rgba(224, 243, 255, 0.75) 0 1px, transparent 1.7px),
-          radial-gradient(circle at 91% 83%, rgba(224, 243, 255, 0.65) 0 1.1px, transparent 1.8px),
-          radial-gradient(circle at 57% 12%, rgba(224, 243, 255, 0.7) 0 1px, transparent 1.7px),
-          radial-gradient(circle at 19% 91%, rgba(224, 243, 255, 0.6) 0 1.2px, transparent 1.9px);
-        content: "";
-        opacity: 0.35;
+        z-index: 1;
+        overflow: hidden;
         pointer-events: none;
-        animation: snowfall 28s ease-in-out infinite alternate;
       }
 
-      @keyframes snowfall {
+      .snowflake {
+        position: absolute;
+        top: -2rem;
+        left: var(--left);
+        color: #ffffff;
+        font-size: var(--size);
+        line-height: 1;
+        opacity: 0.8;
+        text-shadow: 0 0 9px rgba(255, 255, 255, 0.55);
+        animation: snow-fall var(--duration) linear var(--delay) infinite;
+      }
+
+      @keyframes snow-fall {
         from {
-          transform: translateY(-8px);
+          transform: translate3d(0, -2rem, 0) rotate(0deg);
         }
 
         to {
-          transform: translateY(12px);
+          transform: translate3d(var(--drift), calc(100vh + 3rem), 0) rotate(360deg);
+        }
+      }
+
+      .santa-flight {
+        position: fixed;
+        z-index: 4;
+        top: clamp(86px, 15vh, 170px);
+        left: 0;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        font-size: clamp(24px, 4vw, 38px);
+        filter: drop-shadow(0 0 9px rgba(210, 235, 255, 0.35));
+        pointer-events: none;
+        animation: sleigh-cross 30s linear 2s infinite;
+      }
+
+      .santa-flight .reindeer-team {
+        letter-spacing: -0.16em;
+      }
+
+      @keyframes sleigh-cross {
+        from {
+          transform: translateX(-110%);
+        }
+
+        to {
+          transform: translateX(calc(100vw + 110%));
         }
       }
 
@@ -824,10 +852,41 @@
           transition-duration: 0.01ms !important;
           animation: none !important;
         }
+
+        .snowflake {
+          top: var(--resting-top);
+          transform: none;
+        }
+
+        .santa-flight {
+          top: 96px;
+          right: 16px;
+          left: auto;
+          transform: none;
+        }
       }
     </style>
   </head>
   <body>
+    <div class="snowfall" aria-hidden="true">
+      <span class="snowflake" style="--left: 4%; --size: 16px; --duration: 13s; --delay: -2s; --drift: 18px; --resting-top: 12%;">❄</span>
+      <span class="snowflake" style="--left: 11%; --size: 11px; --duration: 17s; --delay: -11s; --drift: -14px; --resting-top: 48%;">❅</span>
+      <span class="snowflake" style="--left: 19%; --size: 19px; --duration: 15s; --delay: -7s; --drift: 24px; --resting-top: 76%;">❄</span>
+      <span class="snowflake" style="--left: 27%; --size: 13px; --duration: 19s; --delay: -14s; --drift: -20px; --resting-top: 24%;">❅</span>
+      <span class="snowflake" style="--left: 35%; --size: 17px; --duration: 14s; --delay: -5s; --drift: 13px; --resting-top: 62%;">❄</span>
+      <span class="snowflake" style="--left: 43%; --size: 10px; --duration: 18s; --delay: -12s; --drift: -16px; --resting-top: 34%;">❅</span>
+      <span class="snowflake" style="--left: 51%; --size: 20px; --duration: 16s; --delay: -9s; --drift: 21px; --resting-top: 84%;">❄</span>
+      <span class="snowflake" style="--left: 59%; --size: 12px; --duration: 20s; --delay: -3s; --drift: -12px; --resting-top: 18%;">❅</span>
+      <span class="snowflake" style="--left: 67%; --size: 16px; --duration: 14s; --delay: -10s; --drift: 17px; --resting-top: 55%;">❄</span>
+      <span class="snowflake" style="--left: 75%; --size: 11px; --duration: 17s; --delay: -6s; --drift: -18px; --resting-top: 91%;">❅</span>
+      <span class="snowflake" style="--left: 83%; --size: 18px; --duration: 15s; --delay: -13s; --drift: 22px; --resting-top: 40%;">❄</span>
+      <span class="snowflake" style="--left: 91%; --size: 13px; --duration: 19s; --delay: -4s; --drift: -15px; --resting-top: 70%;">❅</span>
+      <span class="snowflake" style="--left: 97%; --size: 15px; --duration: 16s; --delay: -8s; --drift: 12px; --resting-top: 29%;">❄</span>
+    </div>
+    <div class="santa-flight" aria-hidden="true">
+      <span class="reindeer-team">🦌🦌🦌🦌</span>
+      <span class="sleigh">🛷🎅</span>
+    </div>
     <header class="site-header">
       <nav class="nav shell" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="Shop home">
