@@ -80,7 +80,7 @@
         opacity: 0.19;
         filter: drop-shadow(0 0 10px rgba(210, 230, 245, 0.3));
         pointer-events: none;
-        animation: santa-shadow-cross 42s ease-in-out 1 both;
+        animation: santa-shadow-cross 42s ease-in-out 0s 1 both;
       }
 
       .santa-shadow svg {
@@ -92,10 +92,12 @@
 
       @keyframes santa-shadow-cross {
         from {
+          opacity: 0.19;
           transform: translate(calc(100vw - 45px), calc(100vh - 150px));
         }
 
         to {
+          opacity: 0;
           transform: translate(calc(50vw - 50%), clamp(82px, 12vh, 128px));
         }
       }
