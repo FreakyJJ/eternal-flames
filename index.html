@@ -436,6 +436,39 @@
         gap: 8px;
       }
 
+      .contact-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px;
+        border: 1px solid rgba(198, 240, 120, 0.2);
+        border-radius: 14px;
+        background: linear-gradient(110deg, rgba(198, 240, 120, 0.08), rgba(255, 255, 255, 0.018) 65%);
+      }
+
+      .contact-copy {
+        max-width: 550px;
+      }
+
+      .contact-copy .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .contact-copy h2 {
+        margin-bottom: 7px;
+        font-size: clamp(24px, 4vw, 33px);
+        font-weight: 820;
+        letter-spacing: -0.055em;
+        line-height: 1.2;
+      }
+
+      .contact-copy p:last-child {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
       .tag {
         padding: 8px 11px;
         border: 1px solid var(--border);
@@ -661,6 +694,12 @@
           flex-direction: column;
         }
 
+        .contact-panel {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 22px;
+        }
+
         .how-grid {
           grid-template-columns: 1fr;
         }
@@ -769,7 +808,7 @@
         <div class="nav-links">
           <a href="#services">Services</a>
           <a href="#payment">Payment</a>
-          <a class="nav-contact" href="#how-it-works">How it works</a>
+          <a class="nav-contact" href="#contact">Contact</a>
         </div>
         <button class="button" type="button" data-open-order>Place an order <span aria-hidden="true">↗</span></button>
       </nav>
@@ -851,6 +890,19 @@
           Independent fan-made service page. Not affiliated with, endorsed by, or sponsored by Roblox or the Blox Fruits creators. Always follow the game's current rules and trade safely.
         </p>
       </section>
+
+      <section class="section shell" id="contact">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="eyebrow">Get in touch</p>
+            <h2>Questions? Message me on Discord.</h2>
+            <p>Reach out about a service or ask a question before making an order.</p>
+          </div>
+          <a class="button" id="discord-profile-link" data-discord-profile href="#" target="_blank" rel="noopener noreferrer" hidden>
+            Open my Discord profile <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -859,6 +911,7 @@
         <div class="footer-links">
           <a href="#services">Services</a>
           <a href="#payment">Payment</a>
+          <a href="#contact">Contact</a>
           <a href="#home">Back to top ↑</a>
         </div>
       </div>
@@ -906,7 +959,7 @@
           <textarea class="order-message" id="order-message" aria-label="Prepared order message" readonly></textarea>
           <div class="hero-actions">
             <button class="button button-secondary" id="copy-order" type="button">Copy message</button>
-            <a class="button" id="discord-contact" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Discord ↗</a>
+            <a class="button" id="discord-contact" data-discord-profile href="#" target="_blank" rel="noopener noreferrer" hidden>Open Discord ↗</a>
           </div>
           <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
         </div>
@@ -918,7 +971,7 @@
       const SITE = {
         brand: "ETERNAL FLAMES",
         tagline: "Need a hand with your next big goal? Pick a service, agree on an in-game trade, and send us your request.",
-        discordInvite: "",
+        discordProfile: "https://discord.com/users/1051214697292115968",
         services: [
           {
             name: "Prehistoric Island",
@@ -1035,12 +1088,13 @@
       document.querySelector("[data-tagline]").textContent = SITE.tagline;
       document.querySelector("#current-year").textContent = String(new Date().getFullYear());
       renderServices();
-      const discordContact = document.querySelector("#discord-contact");
-      if (URL.canParse(SITE.discordInvite)) {
-        const inviteUrl = new URL(SITE.discordInvite);
-        if (inviteUrl.protocol === "https:") {
-          discordContact.href = inviteUrl.href;
-          discordContact.hidden = false;
+      if (URL.canParse(SITE.discordProfile)) {
+        const profileUrl = new URL(SITE.discordProfile);
+        if (profileUrl.protocol === "https:" && profileUrl.hostname === "discord.com" && profileUrl.pathname.startsWith("/users/")) {
+          document.querySelectorAll("[data-discord-profile]").forEach((link) => {
+            link.href = profileUrl.href;
+            link.hidden = false;
+          });
         }
       }
 

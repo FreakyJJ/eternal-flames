@@ -8,7 +8,7 @@ Open `index.html` in a text editor. Near the end of the file, find the `SITE` ob
 
 - `brand` to change the shop name
 - `tagline` to change the introduction
-- `discordInvite` for your Discord invite link
+- `discordProfile` for your Discord profile link
 - `services` to change service names, descriptions, categories, and offer text
 
 To change the page's appearance, adjust the CSS variables at the top of the `<style>` block. The shop accepts in-game Fruits and Skins as shown; update the page if your trade terms change.
