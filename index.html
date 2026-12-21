@@ -3,21 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b100f">
+    <meta name="theme-color" content="#090909">
     <meta name="description" content="Browse independent Blox Fruits services and request a custom in-game trade.">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <title>Blox Fruits Services — Eternal Flames</title>
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0b100f;
-        --surface: #111816;
-        --surface-raised: #17211d;
-        --border: rgba(209, 229, 204, 0.11);
-        --text: #f3f5e9;
-        --muted: #a0aca0;
-        --green: #c6f078;
-        --orange: #ff9a55;
+        --bg: #090909;
+        --surface: #121212;
+        --surface-raised: #1b1b1b;
+        --border: rgba(230, 230, 230, 0.12);
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #e11d48;
+        --accent-hover: #c2183a;
+        --accent-highlight: #ff526d;
         --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
@@ -35,8 +36,8 @@
       body {
         margin: 0;
         background:
-          radial-gradient(ellipse at 86% 9%, rgba(74, 113, 56, 0.15), transparent 31rem),
-          radial-gradient(ellipse at 8% 35%, rgba(127, 70, 38, 0.08), transparent 27rem),
+          radial-gradient(ellipse at 86% 9%, rgba(120, 12, 35, 0.18), transparent 31rem),
+          radial-gradient(ellipse at 8% 35%, rgba(90, 8, 24, 0.1), transparent 27rem),
           var(--bg);
         color: var(--text);
         font-family: var(--font);
@@ -65,7 +66,7 @@
       input:focus-visible,
       select:focus-visible,
       textarea:focus-visible {
-        outline: 2px solid var(--green);
+        outline: 2px solid var(--accent);
         outline-offset: 4px;
       }
 
@@ -79,7 +80,7 @@
         z-index: 5;
         top: 0;
         border-bottom: 1px solid var(--border);
-        background: rgba(11, 16, 15, 0.86);
+        background: rgba(9, 9, 9, 0.88);
         backdrop-filter: blur(16px);
       }
 
@@ -105,10 +106,10 @@
         width: 38px;
         height: 38px;
         place-items: center;
-        border: 1px solid rgba(198, 240, 120, 0.3);
+        border: 1px solid rgba(225, 29, 72, 0.3);
         border-radius: 12px;
-        background: rgba(198, 240, 120, 0.09);
-        color: var(--green);
+        background: rgba(225, 29, 72, 0.09);
+        color: var(--accent);
       }
 
       .brand-mark svg {
@@ -139,8 +140,8 @@
         padding: 0 18px;
         border: 1px solid transparent;
         border-radius: 9px;
-        background: var(--green);
-        color: #17220e;
+        background: var(--accent);
+        color: #ffffff;
         cursor: pointer;
         font-size: 13px;
         font-weight: 800;
@@ -149,7 +150,7 @@
 
       .button:hover {
         transform: translateY(-2px);
-        background: #d7ff91;
+        background: var(--accent-hover);
       }
 
       .button-secondary {
@@ -175,11 +176,11 @@
         right: -72px;
         width: 355px;
         height: 355px;
-        border: 1px solid rgba(198, 240, 120, 0.11);
+        border: 1px solid rgba(225, 29, 72, 0.11);
         border-radius: 50%;
         background:
-          radial-gradient(circle at 42% 34%, rgba(198, 240, 120, 0.12), transparent 48%),
-          repeating-radial-gradient(circle at center, transparent 0 42px, rgba(198, 240, 120, 0.055) 43px 44px);
+          radial-gradient(circle at 42% 34%, rgba(225, 29, 72, 0.12), transparent 48%),
+          repeating-radial-gradient(circle at center, transparent 0 42px, rgba(225, 29, 72, 0.055) 43px 44px);
         content: "";
         pointer-events: none;
       }
@@ -189,7 +190,7 @@
         align-items: center;
         gap: 9px;
         margin: 0 0 21px;
-        color: var(--green);
+        color: var(--accent);
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.16em;
@@ -200,8 +201,8 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: var(--green);
-        box-shadow: 0 0 15px rgba(198, 240, 120, 0.8);
+        background: var(--accent);
+        box-shadow: 0 0 15px rgba(225, 29, 72, 0.8);
       }
 
       h1,
@@ -221,7 +222,7 @@
       }
 
       .text-accent {
-        color: var(--green);
+        color: var(--accent);
       }
 
       .hero-description {
@@ -249,7 +250,7 @@
 
       .hero-note svg {
         width: 17px;
-        color: var(--green);
+        color: var(--accent);
       }
 
       .section {
@@ -307,8 +308,8 @@
 
       .service-card:hover {
         transform: translateY(-4px);
-        border-color: rgba(198, 240, 120, 0.34);
-        background: linear-gradient(155deg, rgba(198, 240, 120, 0.075), rgba(255, 255, 255, 0.014));
+        border-color: rgba(225, 29, 72, 0.34);
+        background: linear-gradient(155deg, rgba(225, 29, 72, 0.075), rgba(255, 255, 255, 0.014));
       }
 
       .service-icon {
@@ -316,10 +317,10 @@
         width: 38px;
         height: 38px;
         place-items: center;
-        border: 1px solid rgba(255, 154, 85, 0.19);
+        border: 1px solid rgba(255, 82, 109, 0.19);
         border-radius: 10px;
-        background: rgba(255, 154, 85, 0.085);
-        color: var(--orange);
+        background: rgba(255, 82, 109, 0.085);
+        color: var(--accent-highlight);
       }
 
       .service-meta {
@@ -364,7 +365,7 @@
       }
 
       .service-price {
-        color: var(--green);
+        color: var(--accent);
         font-size: 11px;
         font-weight: 700;
       }
@@ -381,8 +382,8 @@
       }
 
       .service-order:hover {
-        border-color: rgba(198, 240, 120, 0.45);
-        color: var(--green);
+        border-color: rgba(225, 29, 72, 0.45);
+        color: var(--accent);
       }
 
       .payment-panel {
@@ -391,9 +392,9 @@
         justify-content: space-between;
         gap: 24px;
         padding: 25px 27px;
-        border: 1px solid rgba(198, 240, 120, 0.2);
+        border: 1px solid rgba(225, 29, 72, 0.2);
         border-radius: 14px;
-        background: linear-gradient(105deg, rgba(198, 240, 120, 0.085), rgba(255, 255, 255, 0.018) 65%);
+        background: linear-gradient(105deg, rgba(225, 29, 72, 0.085), rgba(255, 255, 255, 0.018) 65%);
       }
 
       .payment-copy {
@@ -409,8 +410,8 @@
         flex-shrink: 0;
         place-items: center;
         border-radius: 12px;
-        background: rgba(198, 240, 120, 0.12);
-        color: var(--green);
+        background: rgba(225, 29, 72, 0.12);
+        color: var(--accent);
       }
 
       .payment-icon svg {
@@ -442,9 +443,9 @@
         justify-content: space-between;
         gap: 24px;
         padding: 28px;
-        border: 1px solid rgba(198, 240, 120, 0.2);
+        border: 1px solid rgba(225, 29, 72, 0.2);
         border-radius: 14px;
-        background: linear-gradient(110deg, rgba(198, 240, 120, 0.08), rgba(255, 255, 255, 0.018) 65%);
+        background: linear-gradient(110deg, rgba(225, 29, 72, 0.08), rgba(255, 255, 255, 0.018) 65%);
       }
 
       .contact-copy {
@@ -493,7 +494,7 @@
 
       .step-number {
         margin-bottom: 15px;
-        color: var(--green);
+        color: var(--accent);
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.12em;
@@ -515,7 +516,7 @@
         margin-top: 42px;
         padding-top: 18px;
         border-top: 1px solid var(--border);
-        color: #7e8a7f;
+        color: #898989;
         font-size: 11px;
       }
 
@@ -559,7 +560,7 @@
         padding: 25px;
         border: 1px solid var(--border);
         border-radius: 15px;
-        background: #111816;
+        background: #121212;
         box-shadow: 0 24px 90px rgba(0, 0, 0, 0.46);
       }
 
@@ -602,7 +603,7 @@
       }
 
       .form-field label {
-        color: #d9e0d4;
+        color: #e4e4e7;
         font-size: 12px;
         font-weight: 700;
       }
@@ -615,7 +616,7 @@
         padding: 10px 12px;
         border: 1px solid var(--border);
         border-radius: 8px;
-        background: #0c1110;
+        background: #0d0d0d;
         color: var(--text);
         font-size: 13px;
       }
@@ -627,7 +628,7 @@
 
       .form-field input::placeholder,
       .form-field textarea::placeholder {
-        color: #728075;
+        color: #85858d;
       }
 
       .dialog-submit {
@@ -661,7 +662,7 @@
         padding: 10px;
         border: 1px solid var(--border);
         border-radius: 7px;
-        background: #0c1110;
+        background: #0d0d0d;
         color: var(--text);
         font-size: 12px;
         resize: vertical;
@@ -670,7 +671,7 @@
       .order-status {
         min-height: 18px;
         margin: 9px 0 0;
-        color: var(--green);
+        color: var(--accent);
         font-size: 11px;
       }
 
